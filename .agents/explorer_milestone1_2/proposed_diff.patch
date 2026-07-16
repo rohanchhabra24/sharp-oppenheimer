@@ -1,0 +1,63 @@
+diff --git a/index.html b/index.html
+index 1234567..abcdef8 100644
+--- a/index.html
++++ b/index.html
+@@ -66,6 +66,35 @@
+         <br><br>
+         <strong>The honest caveat:</strong> A spinning coin is <em>secretly</em> either heads or tails already — you just don't know which until it lands. That is a hidden variable picture. A qubit is different — it exists in a genuine superposition of weights and directions (phases) until measured. Think of it like overlapping ripples in a pond: they can add together or cancel each other out.</p>
++
++        <!-- Feature 1.2: Toggleable Analogy Switch Container -->
++        <div class="analogy-container">
++          <!-- Glassmorphic Tabs (Visible on Mobile/Tablet only) -->
++          <div class="analogy-toggle-wrapper">
++            <div class="analogy-toggle" role="tablist" aria-label="Analogy Selector" data-active="coin">
++              <div class="analogy-toggle-slider"></div>
++              <button class="analogy-toggle-btn active" role="tab" aria-selected="true" aria-controls="analogy-coin-panel" id="analogy-tab-coin" data-target="coin">
++                The Coin
++              </button>
++              <button class="analogy-toggle-btn" role="tab" aria-selected="false" aria-controls="analogy-ripple-panel" id="analogy-tab-ripple" data-target="ripple">
++                The Ripple
++              </button>
++            </div>
++          </div>
++
++          <!-- Display Panels (Mobile: Switchable tabs | Desktop: Side-by-Side) -->
++          <div class="analogy-display-wrapper">
++            <!-- Coin Analogy Panel -->
++            <div class="analogy-panel active" id="analogy-coin-panel" role="tabpanel" aria-labelledby="analogy-tab-coin">
++              <div class="analogy-canvas-container">
++                <canvas id="coin-analogy-canvas" width="400" height="250" aria-label="3D spinning coin animation representing classical uncertainty"></canvas>
++              </div>
++              <p class="analogy-note">
++                <strong>Classical Spin (Simplified):</strong> A spinning coin is always either heads or tails under the hood. It lacks interference potential.
++              </p>
++            </div>
++
++            <!-- Ripple Analogy Panel -->
++            <div class="analogy-panel" id="analogy-ripple-panel" role="tabpanel" aria-labelledby="analogy-tab-ripple">
++              <div class="analogy-canvas-container">
++                <canvas id="ripple-analogy-canvas" width="400" height="250" aria-label="Overlapping ripple waves showing constructive and destructive interference patterns"></canvas>
++              </div>
++              <p class="analogy-note">
++                <strong>Quantum Interference (Accurate):</strong> Intersecting waves create lines of cancellation (stillness) and amplification (brightness). This models <em>relative phase</em>.
++              </p>
++            </div>
++          </div>
++        </div>
+       </div>
+       <div class="track-technical">
+         <h3>Superposition via Dirac Notation</h3>
+diff --git a/src/main.js b/src/main.js
+index 89abcdef..0123456 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -9,4 +9,5 @@ import { initModal } from './modal.js';
+ import { initTracker } from './tracker.js';
++import { initAnalogySwitch } from './analogySwitch.js';
+ import { gsap } from 'gsap';
+ import { ScrollTrigger } from 'gsap/ScrollTrigger';
+@@ -58,4 +59,5 @@ document.addEventListener('DOMContentLoaded', () => {
+   try { initTracker(); } catch(e) { console.error('Tracker:', e); }
++  try { initAnalogySwitch(); } catch(e) { console.error('Analogy switch:', e); }
+ 
+   const revealCard = document.getElementById('reveal-card');

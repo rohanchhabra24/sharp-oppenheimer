@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantum Computing, Explained Properly</title>
+  <meta name="description" content="An interactive, scroll-driven explainer on quantum computing — what it actually is, where it is used today, and where it is headed. No hype, just the real machine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+</head>
+<body data-track="simple">
+
+  <!-- Top Navigation & Track Toggle -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <span class="nav-brand">Quantum Explainer</span>
+      <div class="toggle-container">
+        <span class="toggle-label simple-label active">Simple</span>
+        <button class="track-switch" id="track-switch" aria-label="Toggle between simple and technical tracks">
+          <span class="switch-handle"></span>
+        </button>
+        <span class="toggle-label technical-label">Technical</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Section 1 — Hero -->
+  <section id="hero">
+    <div id="chandelier-container" aria-label="A slowly rotating 3D model of a quantum computer's gold-plated cryostat, glowing faintly blue, hanging in a dark chamber."></div>
+    <h1 class="hero-headline">Quantum Computing</h1>
+    
+    <!-- Combined subheads container with SVG Qubit -->
+    <div class="hero-subhead-wrapper">
+      <div class="track-simple">
+        <p class="hero-subhead">the machine that thinks in maybes</p>
+      </div>
+      <div class="track-technical">
+        <p class="hero-subhead">unitary computation in complex hilbert space</p>
+      </div>
+
+    </div>
+
+    <div class="scroll-cue">
+      scroll to begin
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Section 2 — A Child, Thinking -->
+  <section id="child-thinking">
+    <span class="chapter-label">chapter one</span>
+    <h2>Even smart kids get stuck on this one.</h2>
+    
+    <div class="track-simple">
+      <p class="section-intro">And so do most adults, because the standard explanation is a little bit wrong.</p>
+    </div>
+    <div class="track-technical">
+      <p class="section-intro">Because the standard coin-flip analogy hides the actual quantum mechanical mathematical formulations.</p>
+    </div>
+
+    <div id="child-particle-container" tabindex="0" role="button" aria-label="Tap to reveal the explanation"></div>
+    <p class="interaction-prompt">tap the question marks</p>
+    
+    <div id="reveal-card" class="reveal-card" data-state="collapsed" tabindex="-1">
+      <!-- Close button -->
+      <button class="reveal-card-close" id="reveal-card-close" aria-label="Close">&times;</button>
+      <div class="reveal-card-inner" data-lenis-prevent>
+      <div class="track-simple">
+        <h3>Here's a useful lie of convenience.</h3>
+        <p>A regular computer's switches are only ever off or on. A quantum computer's switches are like a coin still spinning in the air — not yet landed, so not yet "heads" or "tails."
+        <br><br>
+        <strong>The honest caveat:</strong> A spinning coin is <em>secretly</em> either heads or tails already — you just don't know which until it lands. That is a hidden variable picture. A qubit is different — it exists in a genuine superposition of weights and directions (phases) until measured. Think of it like overlapping ripples in a pond: they can add together or cancel each other out.</p>
+
+        <!-- Feature 1.2: Toggleable Analogy Switch Container -->
+        <div class="analogy-container">
+          <!-- Glassmorphic Tabs (Visible on Mobile/Tablet only) -->
+          <div class="analogy-toggle-wrapper">
+            <div class="analogy-toggle" role="tablist" aria-label="Analogy Selector" data-active="coin">
+              <div class="analogy-toggle-slider"></div>
+              <button class="analogy-toggle-btn active" role="tab" aria-selected="true" aria-controls="analogy-coin-panel" id="analogy-tab-coin" data-target="coin">
+                The Coin
+              </button>
+              <button class="analogy-toggle-btn" role="tab" aria-selected="false" aria-controls="analogy-ripple-panel" id="analogy-tab-ripple" data-target="ripple">
+                The Ripple
+              </button>
+            </div>
+          </div>
+
+          <!-- Display Panels (Mobile: Switchable tabs | Desktop: Side-by-Side) -->
+          <div class="analogy-display-wrapper">
+            <!-- Coin Analogy Panel -->
+            <div class="analogy-panel active" id="analogy-coin-panel" role="tabpanel" aria-labelledby="analogy-tab-coin">
+              <div class="analogy-canvas-container">
+                <canvas id="coin-analogy-canvas" width="400" height="250" aria-label="3D spinning coin animation representing classical uncertainty"></canvas>
+              </div>
+              <p class="analogy-note">
+                <strong>Classical Spin (Simplified):</strong> A spinning coin is always either heads or tails under the hood. It lacks interference potential.
+              </p>
+            </div>
+
+            <!-- Ripple Analogy Panel -->
+            <div class="analogy-panel" id="analogy-ripple-panel" role="tabpanel" aria-labelledby="analogy-tab-ripple">
+              <div class="analogy-canvas-container">
+                <canvas id="ripple-analogy-canvas" width="400" height="250" aria-label="Overlapping ripple waves showing constructive and destructive interference patterns"></canvas>
+              </div>
+              <p class="analogy-note">
+                <strong>Quantum Interference (Accurate):</strong> Intersecting waves create lines of cancellation (stillness) and amplification (brightness). This models <em>relative phase</em>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="track-technical">
+        <h3>Superposition via Dirac Notation</h3>
+        <p>We represent the two basis states as $|0\rangle$ ("ket-zero") and $|1\rangle$ ("ket-one"). While classical bits are locked in $\{0, 1\}$, a qubit state vector $|\psi\rangle$ is written as:
+        </p>
+        <div class="math-block">|\psi⟩ = α|0⟩ + β|1⟩</div>
+        <p>where $\alpha$ and $\beta$ are complex amplitudes, satisfying the normalization condition $|\alpha|^2 + |\beta|^2 = 1$. The relative phase between $\alpha$ and $\beta$ describes the direction of the state vector, which creates the physical potential for computational interference.</p>
+      </div>
+
+      <div class="track-simple">
+        <p class="grounding"><strong>What a "quantum answer" actually costs you:</strong> You don't get to see the in-between state. The moment you measure a qubit, it snaps to a definite 0 or 1 — like the coin landing. Everything interesting in quantum computing happens in the window *before* you look.
+        <br><br>
+        <strong>Grounding Note:</strong> The coin analogy isn't wrong because it's simple — it's incomplete because it leaves out phase, which is the one ingredient that actually explains why quantum computers can be faster at some problems.</p>
+      </div>
+      <div class="track-technical">
+        <p class="grounding"><strong>Measurement Collapse:</strong> Measurement is a projection onto the computational basis. For state $\alpha|0\rangle + \beta|1\rangle$, standard measurement yields 0 with probability $|\alpha|^2$ and 1 with probability $|\beta|^2$. Collapse is fundamentally stochastic.
+        <br><br>
+        <strong>Grounding Note:</strong> Superposition on its own, without relative phase, is just classical probability. Relative phase is what enables constructive and destructive interference.</p>
+      </div>
+
+      <!-- Feature 1.3: Tap-to-Collapse / Born Rule Simulator -->
+      <div id="qubit-playground" class="qubit-playground">
+        <div class="qubit-header">
+          <h4 class="track-simple">Tap to Collapse (Born Rule)</h4>
+          <h4 class="track-technical">Qubit State Vector Projection</h4>
+          
+          <p class="qubit-desc track-simple">
+            A qubit in superposition is like a spinning coin. Drag the slider to adjust the bias, and tap the qubit to force a collapse.
+          </p>
+          <p class="qubit-desc track-technical">
+            Adjust the state slider to vary the amplitudes $\alpha$ and $\beta$. Tap the qubit to perform a projective measurement, collapsing $|\psi\rangle$ onto the computational basis $\{|0\rangle, |1\rangle\}$ with probability $|\alpha|^2$ and $|\beta|^2$.
+          </p>
+        </div>
+
+        <div class="qubit-visualization-area">
+          <svg id="qubit-svg" viewBox="0 0 200 200" width="100%" height="100%" role="img" aria-label="Interactive qubit sphere showing superposition state vector">
+            <!-- Sphere Outline -->
+            <circle cx="100" cy="100" r="80" class="qubit-sphere-bg" />
+            
+            <!-- Equator (3D guide) -->
+            <ellipse cx="100" cy="100" rx="80" ry="15" class="qubit-equator" />
+            
+            <!-- Current State Slice (Dashed Ellipse representing path of spin) -->
+            <ellipse id="qubit-slice-ellipse" cx="100" cy="100" rx="80" ry="15" class="qubit-slice-guide" />
+            
+            <!-- Axes -->
+            <line x1="100" y1="20" x2="100" y2="180" class="qubit-axis" />
+            <line x1="20" y1="100" x2="180" y2="100" class="qubit-axis axis-horizontal" />
+            
+            <!-- Poles and Labels -->
+            <circle cx="100" cy="20" r="4" class="qubit-pole" />
+            <text x="100" y="14" text-anchor="middle" class="qubit-pole-label">|0⟩</text>
+            
+            <circle cx="100" cy="180" r="4" class="qubit-pole" />
+            <text x="100" y="194" text-anchor="middle" class="qubit-pole-label">|1⟩</text>
+            
+            <!-- State Vector (Line + Dot) -->
+            <line id="qubit-vector-line" x1="100" y1="100" x2="100" y2="20" class="qubit-vector" />
+            <circle id="qubit-vector-dot" cx="100" cy="20" r="6" class="qubit-vector-dot" />
+          </svg>
+          
+          <!-- Large, accessible tap area overlapping the SVG -->
+          <div class="qubit-tap-overlay" id="qubit-tap-area" role="button" aria-label="Tap to measure qubit" tabindex="0"></div>
+        </div>
+
+        <div class="qubit-controls">
+          <!-- Live Math Readout -->
+          <div class="qubit-formula-container">
+            <div class="track-simple font-mono">
+              Chance of |0⟩: <span id="lbl-prob-zero">70%</span> | Chance of |1⟩: <span id="lbl-prob-one">30%</span>
+            </div>
+            <div class="track-technical font-mono formula-block">
+              |ψ⟩ = <span id="lbl-amp-alpha">0.84</span>|0⟩ + <span id="lbl-amp-beta">0.55</span>|1⟩
+            </div>
+          </div>
+
+          <!-- Probability Slider -->
+          <div class="slider-wrapper">
+            <span class="slider-label">|1⟩ (0%)</span>
+            <input type="range" id="qubit-prob-slider" class="qubit-slider" min="0" max="100" value="70" aria-label="Probability of collapse to |0⟩">
+            <span class="slider-label">|0⟩ (100%)</span>
+          </div>
+
+          <!-- Trigger Buttons -->
+          <div class="qubit-buttons">
+            <button id="qubit-measure-btn" class="qubit-btn">Measure Qubit</button>
+            <button id="qubit-reset-btn" class="qubit-btn secondary" disabled>Reset Qubit</button>
+          </div>
+
+          <!-- Outcome Readout -->
+          <div id="qubit-readout-panel" class="qubit-readout-panel hidden">
+            <span class="readout-title">Collapse Outcome:</span>
+            <span id="qubit-outcome-text" class="readout-text">--</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="continue-btn" class="continue-btn">See how it actually works</button>
+      </div><!-- /.reveal-card-inner -->
+    </div><!-- /#reveal-card -->
+  </section>
+
+  <!-- Section 3 — What It Really Is -->
+  <section id="technical">
+    <span class="chapter-label">chapter two</span>
+    <h2>What's actually happening inside</h2>
+    <p class="section-intro">That coin analogy was a lie of convenience. Here's what's actually happening.</p>
+
+    <!-- Sub-chapter 1: Superposition -->
+    <div id="superposition" class="sub-chapter">
+      <span class="sub-label">01 — Superposition</span>
+      
+      <div class="track-simple">
+        <h3 style="text-align: center;">Every point on the sphere is a real answer</h3>
+        <p style="text-align: center; margin-left: auto; margin-right: auto;">The two poles of the sphere are the states a classical bit already knows — 0 and 1. But a qubit isn't limited to the poles. Anywhere else on the sphere's surface is a valid state too — a specific, precise mix of both 0 and 1 at once. Rotate the sphere below and watch the point move: it never has to choose a pole until it's measured.</p>
+      </div>
+      <div class="track-technical">
+        <h3>The Bloch Sphere & Hilbert Space Mapping</h3>
+        <p>Because a global phase doesn't change any measurement outcome, a single qubit's physically distinguishable states can be mapped onto the surface of a sphere — the **Bloch sphere** — using two real angles:
+        </p>
+        <div class="math-block">|\psi⟩ = cos(θ/2)|0⟩ + e^(iφ)sin(θ/2)|1⟩</div>
+        <p>where $\theta$ controls the mix of 0 and 1, and $\varphi$ is the **relative phase** (the "direction" from the ripple analogy). This state is created via unitary operations like the Hadamard gate ($H$):
+        </p>
+        <div class="math-block">H|0⟩ = (1/√2)|0⟩ + (1/√2)|1⟩</div>
+      </div>
+
+      <div id="bloch-sphere-container"></div>
+      <p class="interaction-prompt">drag to rotate</p>
+
+      <!-- Feature 3.1: Superposition Sandbox -->
+      <div id="superposition-sandbox" class="sandbox-widget">
+        <div class="sandbox-header">
+          <h4 class="sandbox-title track-simple">Superposition Sandbox</h4>
+          <h4 class="sandbox-title track-technical">Born Rule: Measurement Statistics</h4>
+          <p class="sandbox-desc track-simple">Press H to put the qubit into superposition, then measure it 100 times to see the 50/50 split emerge.</p>
+          <p class="sandbox-desc track-technical">Apply H gate: |0⟩ → (|0⟩+|1⟩)/√2. Run 100 independent projective measurements. Each collapses with probability |α|² = |β|² = 0.5.</p>
+        </div>
+        <div class="sandbox-main">
+          <!-- Qubit state SVG -->
+          <div class="ss-qubit-area">
+            <svg id="ss-qubit-svg" viewBox="0 0 200 200" class="ss-svg" data-state="zero" role="img" aria-label="Qubit state visualization">
+              <circle cx="100" cy="100" r="80" class="qubit-sphere-bg"/>
+              <ellipse cx="100" cy="100" rx="80" ry="18" class="qubit-equator"/>
+              <line x1="100" y1="20" x2="100" y2="180" class="qubit-axis"/>
+              <circle cx="100" cy="20" r="5" class="qubit-pole"/>
+              <text x="110" y="24" class="qubit-pole-label">|0⟩</text>
+              <circle cx="100" cy="180" r="5" class="qubit-pole"/>
+              <text x="110" y="184" class="qubit-pole-label">|1⟩</text>
+              <!-- State vector (starts at |0⟩) -->
+              <line id="ss-vector-line" x1="100" y1="100" x2="100" y2="20" class="qubit-vector"/>
+              <circle id="ss-vector-dot" cx="100" cy="20" r="7" class="qubit-vector-dot"/>
+            </svg>
+            <div id="ss-state-label" class="ss-state-label" aria-live="polite">|0⟩</div>
+          </div>
+
+          <!-- Bar chart -->
+          <div class="ss-chart">
+            <div class="ss-bar-row">
+              <span class="ss-bar-label">|0⟩</span>
+              <div class="ss-bar-track">
+                <div id="ss-bar-0" class="ss-bar ss-bar-zero" style="width:50%"></div>
+              </div>
+              <span id="ss-pct-0" class="ss-pct">50%</span>
+              <span id="ss-count-0" class="ss-count">(0)</span>
+            </div>
+            <div class="ss-bar-row">
+              <span class="ss-bar-label">|1⟩</span>
+              <div class="ss-bar-track">
+                <div id="ss-bar-1" class="ss-bar ss-bar-one" style="width:50%"></div>
+              </div>
+              <span id="ss-pct-1" class="ss-pct">50%</span>
+              <span id="ss-count-1" class="ss-count">(0)</span>
+            </div>
+            <p class="ss-total-label">Total measurements: <span id="ss-total">0</span></p>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="sandbox-controls">
+          <button id="ss-hadamard-btn" class="sandbox-btn" aria-label="Apply Hadamard gate to enter superposition">Apply H Gate</button>
+          <button id="ss-measure-btn" class="sandbox-btn" disabled aria-label="Measure qubit 100 times">Measure ×100</button>
+          <button id="ss-reset-btn" class="sandbox-btn secondary" aria-label="Reset qubit to |0⟩ state">Reset |0⟩</button>
+        </div>
+      </div>
+      
+      <div class="track-simple">
+        <p class="grounding">Coherence — how long a qubit can hold this in-between state before noise collapses it — is measured in microseconds, and it's the single number every quantum hardware team is racing to grow.</p>
+      </div>
+      <div class="track-technical">
+        <p class="grounding"><strong>Quantum Random Number Generation:</strong> Measurement collapse is fundamentally stochastic. Classical computers only produce pseudo-random numbers. Measuring a qubit in superposition yields true, physically grounded randomness, which is a key cryptographic application (QRNG) shipped today.</p>
+      </div>
+    </div>
+
+    <!-- Sub-chapter 2: Entanglement -->
+    <div id="entanglement" class="sub-chapter">
+      <span class="sub-label">02 — Entanglement</span>
+      
+      <div class="track-simple">
+        <h3>Two spheres, one state</h3>
+        <p>Link two qubits and their spheres stop behaving independently. Rotate one, and the other visibly responds — not because a signal traveled between them, but because their states were never separate to begin with. Physicists still call this "spooky," and it's the resource that lets a quantum computer coordinate many qubits into problems no classical machine can split apart.</p>
+      </div>
+      <div class="track-technical">
+        <h3>Non-Factorable Bell States & CHSH Limits</h3>
+        <p>Entanglement occurs when a multi-qubit state cannot be factored into a product of independent single-qubit states. The canonical example is the Bell state:
+        </p>
+        <div class="math-block">|Φ⁺⟩ = (1/√2)(|00⟩ + |11⟩)</div>
+        <p>Measuring the first qubit immediately determines the outcome of the second, regardless of distance. Bell's theorem and the **CHSH inequality** proved experimentally that this correlation is real and violates classical limits (the 2022 Nobel Prize in Physics).
+        <br><br>
+        <strong>Correction:</strong> Entanglement does <strong>not</strong> enable faster-than-light communication, as the individual measurement outcomes remain random (the <strong>no-communication theorem</strong>).</p>
+      </div>
+
+      <div id="entanglement-container"></div>
+      
+      <div class="track-simple">
+        <p class="grounding">Entanglement between more qubits, held for longer, is what separates a lab curiosity from a machine that can outrun a classical supercomputer.</p>
+      </div>
+      <div class="track-technical">
+        <p class="grounding"><strong>The Bloch Sphere Boundary:</strong> The Bloch sphere only works for a single qubit. The moment qubits are entangled, their joint state cannot be factored, meaning they cannot be drawn as two independent spheres. Entanglement is the actual scarce resource required for exponential quantum speedup; simulating $N$ entangled qubits classically requires tracking $2^N$ complex amplitudes.</p>
+      </div>
+    </div>
+
+    <!-- Sub-chapter 3: Interference -->
+    <div id="interference" class="sub-chapter" style="display: flex; flex-direction: column; align-items: center;">
+      <span class="sub-label">03 — Interference</span>
+      
+      <div class="track-simple" style="width: 100%;">
+        <h3 style="text-align: center;">Wrong answers cancel themselves out</h3>
+        <p style="text-align: center; margin-left: auto; margin-right: auto;">Superposition alone doesn't make a computer faster — a quantum algorithm has to be built so the paths leading to wrong answers cancel each other out, like overlapping ripples in water, while the path leading to the right answer reinforces. This — not brute force — is where the real speed comes from.</p>
+      </div>
+      <div class="track-technical" style="width: 100%;">
+        <h3 style="text-align: center;">Amplitude Cancellation & Interference Engineering</h3>
+        <p style="text-align: center; margin-left: auto; margin-right: auto;">Because amplitudes ($\alpha, \beta$) are complex numbers, computational paths can add constructively (phases align) or destructively (phases cancel). Quantum algorithms arrange unitary gates so that incorrect paths cancel out, and correct paths reinforce.
+        <br><br>
+        In **Grover's search algorithm**, amplitude amplification rotates the state vector to grow the correct answer's amplitude, giving a quadratic speedup ($\sqrt{N}$ steps). In **Shor's algorithm**, the **Quantum Fourier Transform** creates interference patterns that reveal the period of a function to factor large numbers.</p>
+      </div>
+
+      <!-- Feature 3.3: Interference Playground -->
+      <div id="interference-playground" class="sandbox-widget interference-widget">
+        <div class="sandbox-header">
+          <h4 class="sandbox-title track-simple">Interference Playground</h4>
+          <h4 class="sandbox-title track-technical">Two-Path Interferometer: Phase → Amplitude</h4>
+          <p class="sandbox-desc track-simple">Drag the phase dial to watch two wave paths shift from reinforcing (bright output) to cancelling (dark output).</p>
+          <p class="sandbox-desc track-technical">Path 1 (phase=0) + Path 2 (phase=φ). Summed amplitude = 2·cos(φ/2). Intensity ∝ cos²(φ/2). At φ=0: constructive. At φ=π: destructive.</p>
+        </div>
+        <div class="interference-canvas-area">
+          <div class="interference-legend">
+            <span class="legend-dot" style="background:#5c7fa3"></span><span>Path 1</span>
+            <span class="legend-dot" style="background:#e88d4e"></span><span>Path 2</span>
+            <span class="legend-dot" style="background:#f5f1e8"></span><span>Output (sum)</span>
+          </div>
+          <canvas id="interference-canvas" class="interference-canvas" aria-label="Two-path interference wave visualization"></canvas>
+        </div>
+        <div class="interference-controls">
+          <div class="phase-control">
+            <span class="slider-label">Phase φ = 0°</span>
+            <input type="range" id="phase-slider" class="qubit-slider" min="0" max="360" value="0" step="1" aria-label="Phase difference between paths">
+            <span class="slider-label">360°</span>
+          </div>
+          <div id="phase-label" class="phase-label" aria-live="polite">φ = 0°</div>
+          <div class="output-bar-container">
+            <span class="output-bar-label">Output intensity</span>
+            <div class="output-bar-track">
+              <div id="output-bar" class="output-bar" style="width:100%"></div>
+            </div>
+          </div>
+          <div id="output-label" class="output-label" data-type="constructive" aria-live="polite">Constructive — paths reinforce</div>
+        </div>
+      </div>
+
+      <div class="track-simple">
+        <p class="grounding">This is the part most explainers skip, and it's the actual reason a quantum computer isn't "trying everything at once" — it's tuned so the right answer is the one left standing.</p>
+      </div>
+      <div class="track-technical">
+        <p class="grounding">Without phase-driven interference, superposition yields only expensive randomness. Designing a quantum algorithm is literally an exercise in wave interference engineering.</p>
+      </div>
+    </div>
+
+    <!-- Sub-chapter 4: Gates & Circuits (Technical Track Only) -->
+    <div class="track-technical sub-chapter">
+      <span class="sub-label">04 — Reversible Logic & Circuits</span>
+      <h3>Quantum Gates: The Mathematical Building Blocks</h3>
+      <p>Quantum gates are represented by unitary matrices. A circuit is a sequence of gates ending in measurement.</p>
+      
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Gate</th>
+              <th>Effect</th>
+              <th>Matrix Representation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pauli-X</strong></td>
+              <td>Flips $|0\rangle \leftrightarrow |1\rangle$ (Quantum NOT)</td>
+              <td>$$\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$$</td>
+            </tr>
+            <tr>
+              <td><strong>Pauli-Z</strong></td>
+              <td>Flips the phase of the $|1\rangle$ state</td>
+              <td>$$\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$$</td>
+            </tr>
+            <tr>
+              <td><strong>Hadamard (H)</strong></td>
+              <td>Maps $|0\rangle \rightarrow \frac{|0\rangle+|1\rangle}{\sqrt{2}}$ (Superposition)</td>
+              <td>$$\frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$$</td>
+            </tr>
+            <tr>
+              <td><strong>CNOT</strong></td>
+              <td>Flips target qubit if control qubit is $|1\rangle$ (Creates Entanglement)</td>
+              <td>$4 \times 4$ unitary matrix acting on two qubits</td>
+            </tr>
+            <tr>
+              <td><strong>Toffoli (CCNOT)</strong></td>
+              <td>Flips target if both control qubits are $|1\rangle$ (Universal Classical Logic)</td>
+              <td>$8 \times 8$ unitary matrix acting on three qubits</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="grounding"><strong>Circuit Depth:</strong> Circuit depth (the number of sequential gate layers) is a limiting factor on NISQ-era hardware because errors compound with every gate and qubits lose coherence quickly.</p>
+    </div>
+
+    <!-- Hardware Gallery -->
+    <div id="hardware-gallery" class="hardware-gallery">
+      <span class="section-label" style="text-align:center;">what this looks like, today</span>
+      <p class="gallery-intro" style="text-align:center; margin-left:auto; margin-right:auto;">None of this is hypothetical. Here's the real hardware it runs on.</p>
+      <div class="gallery-scroll-wrapper">
+        <button class="gallery-nav-btn gallery-nav-prev" id="gallery-prev" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="gallery-track" id="gallery-track">
+          <div class="gallery-slide">
+            <img class="gallery-img" src="/quantum-chip.png" alt="Quantum processor chip — a dense grid of superconducting circuits etched onto a dark wafer" loading="lazy" />
+            <p class="caption">A quantum processor's chip — densely packed superconducting circuits cooled to near absolute zero. (D-Wave, CC BY 3.0)</p>
+          </div>
+          <div class="gallery-slide">
+            <img class="gallery-img" src="/quantum-fridge-2.jpg" alt="Gold-plated dilution refrigerator cryostat hanging in a quantum computing lab" loading="lazy" />
+            <p class="caption">The gold-plated dilution refrigerator — "chandelier" — that cools the chip mount to 15 millikelvin, colder than deep space.</p>
+          </div>
+          <div class="gallery-slide">
+            <img class="gallery-img" src="/quantum-system-2.png" alt="IBM Quantum System One in a glass enclosure at a research lab" loading="lazy" />
+            <p class="caption">IBM Quantum System One — the full cryogenic system in a sealed glass enclosure, accessible via cloud. (IBM/Fraunhofer, CC BY 4.0)</p>
+          </div>
+        </div>
+        <button class="gallery-nav-btn gallery-nav-next" id="gallery-next" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4 — Hardware Deep Dive (Chapter 4) -->
+  <section id="hardware-deep-dive">
+    <span class="chapter-label">chapter three</span>
+    <h2>What the machine actually is</h2>
+    
+    <div class="track-simple">
+      <p class="section-intro">There is more than one way to build a qubit, and they all have the same enemy — the outside world. Any stray vibration, temperature fluctuation, or stray photon can destroy the delicate quantum states.</p>
+    </div>
+    <div class="track-technical">
+      <p class="section-intro">Quantum hardware is an exercise in environmental isolation. Qubits must remain coherent long enough to complete gate operations before thermal noise collapses the wavefunctions.</p>
+    </div>
+
+    <div class="track-simple">
+      <div class="timeline" style="max-width: 900px; margin: 0 auto;">
+        <div class="timeline-beat" style="flex: 1;">
+          <span class="timeline-label">Quantum Annealers</span>
+          <p>Specialized machines built to answer one kind of question really well: "out of a huge number of possible combinations, which one is closest to the 'lowest energy' — i.e., the best — option?" These are optimized for route planning, scheduling, and asset allocation.</p>
+        </div>
+        <div class="timeline-beat" style="flex: 1;">
+          <span class="timeline-label">Universal Quantum Computers</span>
+          <p>General-purpose gate-model machines. In principle, they are capable of running any quantum algorithm (like Shor's or Grover's) — acting as a general-purpose processor rather than a specialized optimizer.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="track-technical">
+      <div class="timeline" style="max-width: 900px; margin: 0 auto;">
+        <div class="timeline-beat" style="flex: 1;">
+          <span class="timeline-label">Quantum Annealing Model</span>
+          <p>Physically encodes optimization problems (like QUBO) as an energy landscape. Qubits evolve under a transverse magnetic field to settle into the ground state via quantum tunneling (e.g. D-Wave).</p>
+        </div>
+        <div class="timeline-beat" style="flex: 1;">
+          <span class="timeline-label">Universal Gate-Model</span>
+          <p>Operates by applying arbitrary unitary gate sequences to qubits. Required for algorithms that depend on precise amplitude interference (e.g. Shor's period finding, Grover's diffusion operator).</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: var(--space-2xl); text-align: center;">Physical Implementations</h3>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Approach</th>
+            <th>How it works</th>
+            <th>Key players</th>
+            <th>Tradeoff</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Superconducting circuits</strong></td>
+            <td>Tiny loops of superconducting metal cooled to near absolute zero (~15 mK) acting as artificial atoms</td>
+            <td>IBM, Google, Rigetti</td>
+            <td>Fast gates, but needs extreme refrigeration and qubits have short coherence times (T1, T2)</td>
+          </tr>
+          <tr>
+            <td><strong>Trapped ions</strong></td>
+            <td>Charged atoms suspended in electromagnetic fields, manipulated using lasers</td>
+            <td>IonQ, Quantinuum</td>
+            <td>Long coherence times and high gate fidelity, but slow gate speeds and scaling constraints</td>
+          </tr>
+          <tr>
+            <td><strong>Photonic systems</strong></td>
+            <td>Information encoded in properties of light (polarization, optical path)</td>
+            <td>PsiQuantum, Xanadu</td>
+            <td>Operates at room temperature and is easily networked, but building deterministic gates is difficult</td>
+          </tr>
+          <tr>
+            <td><strong>Neutral atoms</strong></td>
+            <td>Atoms held in optical tweezers (highly focused laser traps) in programmable arrays</td>
+            <td>QuEra, Pasqal</td>
+            <td>Excellent scalability and physical reconfigurability, but gate speeds are slower</td>
+          </tr>
+          <tr>
+            <td><strong>Topological qubits</strong></td>
+            <td>Encodes information in the non-abelian braiding of Majorana quasiparticles</td>
+            <td>Microsoft</td>
+            <td>Highly resistant to environmental noise by design, but remains heavily in the experimental stage</td>
+          </tr>
+          <tr>
+            <td><strong>NMR</strong></td>
+            <td>Uses nuclear spins in molecules manipulated with radio frequency waves</td>
+            <td>SpinQ</td>
+            <td>Excellent educational/desktop tool operating at room temperature, but does not scale to practical sizes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="track-simple">
+      <p class="grounding"><strong>Why the cooling matters:</strong> Superconducting qubits need to be kept colder than deep space (~15 millikelvin) to suppress thermal noise. The gold-plated "chandelier" is a dilution refrigerator that progressively funnels heat away from the chip at the bottom.</p>
+    </div>
+    <div class="track-technical">
+      <p class="grounding"><strong>The NISQ Constraint:</strong> In the current Noisy Intermediate-Scale Quantum (NISQ) era, gate errors limit the depth of circuits. Physical qubit count is secondary to gate fidelity and coherence times; physical-to-logical logical qubit ratios currently exceed 100:1 due to error correction overhead.</p>
+    </div>
+
+    <!-- Feature 4.2: Coherence-Time Race Animation -->
+    <div id="coherence-race" class="sandbox-widget">
+      <div class="sandbox-header">
+        <h4 class="sandbox-title">Coherence Time — Technology Race</h4>
+        <p class="sandbox-desc">How long can each technology hold a quantum state before it decoheres? Bars are normalized on a log scale — the actual range spans microseconds to seconds.</p>
+      </div>
+      <div id="coherence-race-track" class="coherence-race-track"></div>
+      <div style="display:flex; justify-content:center; margin-top: 0.75rem;">
+        <button id="coherence-start-btn" class="sandbox-btn">Run Race Again</button>
+      </div>
+      <p class="sandbox-note">Note: coherence times are approximate, technology-dependent, and improving rapidly. Log scale used for visual clarity.</p>
+    </div>
+
+    <div class="track-technical">
+      <h3 style="margin-top: var(--space-xl); text-align: center;">The Four Problem Classes</h3>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Mathematical Objective</th>
+              <th>Core Algorithms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Optimization</strong></td>
+              <td>Finding the global minimum of a cost function in a discrete combinatorial search space</td>
+              <td>QAOA, Quantum Annealing, QUBO formulations</td>
+            </tr>
+            <tr>
+              <td><strong>Simulation & Modeling</strong></td>
+              <td>Mapping quantum-mechanical Hamiltonians directly onto qubit interactions</td>
+              <td>VQE, Quantum Phase Estimation, Amplitude Estimation</td>
+            </tr>
+            <tr>
+              <td><strong>Machine Learning</strong></td>
+              <td>Using quantum circuits to project data into high-dimensional Hilbert spaces for classification</td>
+              <td>Quantum Kernels, Variational Quantum Classifiers (VQC)</td>
+            </tr>
+            <tr>
+              <td><strong>Security</strong></td>
+              <td>Factoring large composites (Shor's) or creating physical security guarantees</td>
+              <td>Shor's, Grover's, Post-Quantum Cryptography (PQC), QKD</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="grounding"><strong>NP-Hard Computational Limits:</strong> Classical computers hit physical scaling walls. NP-hard problems (like scheduling, routing, molecular simulation) scale exponentially. Quantum algorithms offer polynomial or exponential shortcuts for these specific structures.</p>
+    </div>
+  </section>
+
+  <!-- Section 5 — Where It's Used Today -->
+  <section id="industry">
+    <span class="chapter-label">chapter four</span>
+    <h2>Where it's actually being used</h2>
+    <p class="section-intro">Not everywhere, not yet — but these five industries are past the theory stage.</p>
+    
+    <div id="industry-map" class="industry-map">
+      <!-- Finance -->
+      <div class="industry-node" tabindex="0" role="button" data-industry="finance">
+        <span class="node-icon">⚛</span>
+        <span class="node-label">Finance &amp; Banking</span>
+        <div class="industry-card">
+          <h4>Quantum-Inspired Optimization</h4>
+          
+          <div class="track-simple">
+            <p>Banks are testing optimization algorithms. JPMorgan Chase (collaborating with Argonne National Lab and Quantinuum) demonstrated a quantum speedup using QAOA for financial modeling (May 2025). Rather than waiting for quantum chips, banks run quantum-inspired algorithms on classical GPUs today to rebalance portfolios and optimize securities lending collateral.</p>
+          </div>
+          <div class="track-technical">
+            <p>Portfolio construction is formulated as a Quadratic Unconstrained Binary Optimization (QUBO) problem. Gate-based machines use the <strong>Quantum Approximate Optimization Algorithm (QAOA)</strong>, a hybrid variational method where a classical optimizer adjusts parameters of a parameterized quantum circuit to find the ground state of the QUBO Hamiltonian.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pharma -->
+      <div class="industry-node" tabindex="0" role="button" data-industry="pharma">
+        <span class="node-icon">⚛</span>
+        <span class="node-label">Pharma &amp; Materials</span>
+        <div class="industry-card">
+          <h4>Simulating molecules directly</h4>
+          
+          <div class="track-simple">
+            <p>Molecules are quantum systems. Simulating a chemical reaction on a regular computer requires approximations that lose precision. A quantum computer models the system directly, speeding up the search for drug candidates, battery chemistry, and industrial catalysts.</p>
+          </div>
+          <div class="track-technical">
+            <p>We use the <strong>Variational Quantum Eigensolver (VQE)</strong> to map molecular Hamiltonians onto qubits. Variational methods optimize state preparation circuits to approximate ground state energies. This offers an exponential scaling advantage over classical configuration interaction methods.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logistics -->
+      <div class="industry-node" tabindex="0" role="button" data-industry="logistics">
+        <span class="node-icon">⚛</span>
+        <span class="node-label">Logistics</span>
+        <div class="industry-card">
+          <h4>Routing around real-world chaos</h4>
+          
+          <div class="track-simple">
+            <p>Vehicle routing is a combinatorial nightmare. Volkswagen piloted a real-time route optimization system for bus networks in Lisbon, using quantum annealing to dynamically redirect fleets around congestion. IBM has published research modeling hybrid algorithms to optimize delivery routes across NYC networks.</p>
+          </div>
+          <div class="track-technical">
+            <p>Logistics challenges are formulated as NP-hard extensions of the Traveling Salesperson Problem (TSP). We solve these Vehicle Routing Problems (VRP) by converting constraints into penalty terms within a QUBO matrix, processed via quantum annealers or QAOA.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cybersecurity -->
+      <div class="industry-node" tabindex="0" role="button" data-industry="cybersecurity">
+        <span class="node-icon">⚛</span>
+        <span class="node-label">Cybersecurity</span>
+        <div class="industry-card">
+          <h4>The one that can't wait</h4>
+          
+          <div class="track-simple">
+            <p>Today's encryption (RSA, ECC) relies on math that is hard for classical computers but breakable by large quantum ones. That's why governments are migrating to Post-Quantum Cryptography (PQC) standards now, preventing "harvest now, decrypt later" attacks.</p>
+
+            <!-- Feature 6.1: Harvest Now, Decrypt Later Timeline -->
+            <div id="harvest-timeline" class="harvest-timeline-widget">
+              <h5 class="harvest-title">"Harvest Now, Decrypt Later" Timeline</h5>
+              <p class="harvest-subtitle">Drag the marker to see what happens to intercepted data over time.</p>
+
+              <div class="harvest-track-area">
+                <div id="harvest-track" class="harvest-track">
+                  <div id="harvest-thumb" class="harvest-thumb" aria-label="Timeline marker">◆</div>
+                </div>
+                <div class="harvest-milestones">
+                  <div class="harvest-milestone" data-year="2026">
+                    <span class="milestone-dot"></span>
+                    <span class="milestone-label">Today<br><small>2026</small></span>
+                  </div>
+                  <div class="harvest-milestone" data-year="2028">
+                    <span class="milestone-dot"></span>
+                    <span class="milestone-label">PQC<br><small>deployed</small></span>
+                  </div>
+                  <div class="harvest-milestone" data-year="2035">
+                    <span class="milestone-dot"></span>
+                    <span class="milestone-label">CRQC<br><small>arrives</small></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="harvest-display">
+                <div class="harvest-packet-area">
+                  <div id="harvest-packet" class="harvest-packet" data-state="vulnerable" aria-label="Intercepted encrypted data packet">
+                    <span class="packet-icon">📦</span>
+                    <span class="packet-lock">🔒</span>
+                  </div>
+                  <div class="harvest-year-label">Year: <strong id="harvest-year">2026</strong></div>
+                </div>
+                <div id="harvest-status" class="harvest-status" data-threat="medium" aria-live="polite">Data is being collected. Not yet protected by PQC.</div>
+              </div>
+            </div>
+          </div>
+          <div class="track-technical">
+            <p><strong>Shor's algorithm (1994)</strong> factors large numbers in polynomial time using the Quantum Fourier Transform, threatening RSA. <strong>Grover's algorithm</strong> gives a quadratic speedup for unstructured search, weakening symmetric keys (AES-256 mitigates this). Defense focuses on lattice-based PQC standards (Kyber, Dilithium).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Energy -->
+      <div class="industry-node" tabindex="0" role="button" data-industry="energy">
+        <span class="node-icon">⚛</span>
+        <span class="node-label">Energy &amp; Grid</span>
+        <div class="industry-card">
+          <h4>Balancing a grid in real time</h4>
+          
+          <div class="track-simple">
+            <p>Utilities must balance variable power supply (wind, solar) against demand in real time. They are piloting quantum-inspired optimization algorithms to schedule battery storage dispatch and plan grid grid-balancing operations under volatile weather conditions.</p>
+          </div>
+          <div class="track-technical">
+            <p>Grid transmission optimization is formulated as an Optimal Power Flow (OPF) problem. We model OPF constraints using binary decision variables mapped onto QUBO Hamiltonians, run as hybrid subroutines alongside classical grid controllers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <p class="industry-footnote">Most of what's above is hybrid — quantum processors working alongside classical ones — and still pilot-stage. Nobody serious is claiming a quantum computer runs your bank yet. Near-term commercial value is dominated by quantum-inspired optimization running on classical GPUs.</p>
+  </section>
+
+  <!-- Section 6 — Where It's Headed -->
+  <section id="future">
+    <span class="chapter-label">chapter five</span>
+    <h2>Where it's headed</h2>
+
+    <!-- Feature 7.1: NISQ vs FTQC Noise Visualization -->
+    <div id="nisq-viz" class="nisq-viz-widget">
+      <h4 class="nisq-viz-title">NISQ vs. Fault-Tolerant: What "Noisy" Looks Like</h4>
+      <div class="nisq-viz-pair">
+        <!-- NISQ qubit -->
+        <div class="nisq-viz-panel">
+          <h5 class="nisq-panel-label nisq-label">NISQ Physical Qubit</h5>
+          <svg id="nisq-qubit-svg" viewBox="0 0 200 200" class="nisq-svg" role="img" aria-label="Noisy NISQ qubit showing random jitter and flips">
+            <circle cx="100" cy="100" r="80" class="qubit-sphere-bg"/>
+            <ellipse cx="100" cy="100" rx="80" ry="18" class="qubit-equator"/>
+            <line x1="100" y1="20" x2="100" y2="180" class="qubit-axis"/>
+            <circle cx="100" cy="20" r="4" class="qubit-pole"/>
+            <text x="108" y="24" class="qubit-pole-label">|0⟩</text>
+            <circle cx="100" cy="180" r="4" class="qubit-pole"/>
+            <text x="108" y="184" class="qubit-pole-label">|1⟩</text>
+            <line id="nisq-vector-line" x1="100" y1="100" x2="100" y2="45" class="qubit-vector nisq-vector"/>
+            <circle id="nisq-vector-dot" cx="100" cy="45" r="6" class="qubit-vector-dot nisq-dot"/>
+          </svg>
+          <p class="nisq-desc">State drifts randomly due to environmental noise. Errors compound with each gate operation.</p>
+        </div>
+        <!-- FTQC qubit -->
+        <div class="nisq-viz-panel">
+          <h5 class="nisq-panel-label ftqc-label">FTQC Logical Qubit</h5>
+          <svg id="ftqc-qubit-svg" viewBox="0 0 200 200" class="nisq-svg" role="img" aria-label="Stable fault-tolerant logical qubit">
+            <circle cx="100" cy="100" r="80" class="qubit-sphere-bg"/>
+            <ellipse cx="100" cy="100" rx="80" ry="18" class="qubit-equator"/>
+            <line x1="100" y1="20" x2="100" y2="180" class="qubit-axis"/>
+            <circle cx="100" cy="20" r="4" class="qubit-pole"/>
+            <text x="108" y="24" class="qubit-pole-label">|0⟩</text>
+            <circle cx="100" cy="180" r="4" class="qubit-pole"/>
+            <text x="108" y="184" class="qubit-pole-label">|1⟩</text>
+            <line id="ftqc-vector-line" x1="100" y1="100" x2="100" y2="25" class="qubit-vector ftqc-vector"/>
+            <circle id="ftqc-vector-dot" cx="100" cy="25" r="6" class="qubit-vector-dot ftqc-dot"/>
+          </svg>
+          <p class="nisq-desc">State stays stable. Errors are detected and corrected by surface codes using many physical qubits.</p>
+        </div>
+      </div>
+    </div>
+    <span class="section-label" style="text-align:center; margin-top: 4rem;">Chapter 5 — The Roadmap</span>
+    <p class="gallery-intro" style="text-align:center; margin-left:auto; margin-right:auto;">When does it actually get here?</p>
+    <!-- Timeline with scroll nav buttons -->
+    <div class="timeline-scroll-wrapper">
+      <button class="timeline-nav-btn timeline-nav-prev" id="timeline-prev" aria-label="Previous timeline card">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div id="timeline" class="timeline">
+      <div class="timeline-beat">
+        <span class="timeline-label">Now — 2026</span>
+        <div class="track-simple">
+          <p>We are in the Noisy Intermediate-Scale Quantum (NISQ) era. Small, noisy physical devices are accessible via the cloud. Companies run early hybrid pilots combined with classical systems.</p>
+        </div>
+        <div class="track-technical">
+          <p>NISQ processors containing 50-1000 physical qubits are available. Error mitigation techniques (zero-noise extrapolation) are used because physical error rates remain high ($\sim 10^{-3}$).</p>
+        </div>
+      </div>
+      <div class="timeline-beat">
+        <span class="timeline-label">Near-term</span>
+        <div class="track-simple">
+          <p>The race has shifted from counting physical qubits to building error correction. Combining many noisy physical qubits into one reliable "logical qubit" decides how soon quantum computers can run long, complex calculations.</p>
+        </div>
+        <div class="track-technical">
+          <p>Focus is on scaling <strong>Quantum Error Correction (QEC)</strong>. Surface codes use topological layout redundancy to detect phase-flip and bit-flip errors. Active syndromic readout is executed without collapsing the logical state.</p>
+        </div>
+      </div>
+      <div class="timeline-beat">
+        <span class="timeline-label">Mid-term</span>
+        <div class="track-simple">
+          <p>Fault-tolerant, large-scale quantum computers — the kind that could reliably outperform classical supercomputers on hard problems — are broadly estimated to arrive sometime in the 2030s. Not next year. Not never.</p>
+        </div>
+        <div class="track-technical">
+          <p>Stated industry roadmaps (IBM, Google, Microsoft) target fault-tolerant machines with $\sim 10,000$ logical qubits by 2029-2033. Achieving <strong>quantum advantage</strong> (solving a useful commercial problem faster than any classical algorithm) is the goal.</p>
+        </div>
+      </div>
+      <div class="timeline-beat">
+        <span class="timeline-label">The cryptography clock</span>
+        <div class="track-simple">
+          <p>Estimates for how many qubits it would take to break today's encryption have been dropping fast in recent research — one reason the shift to post-quantum standards is being treated as urgent now, years ahead of the hardware actually arriving.</p>
+        </div>
+        <div class="track-technical">
+          <p>Factoring a 2048-bit RSA key requires $\sim 20$ million physical qubits ($\approx 10,000$ logical qubits) under active surface codes. The rise of "harvest now, decrypt later" attacks makes software migration to lattice standards urgent.</p>
+        </div>
+      </div><!-- /.timeline-beat: cryptography -->
+      </div><!-- /#timeline -->
+      <button class="timeline-nav-btn timeline-nav-next" id="timeline-next" aria-label="Next timeline card">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div><!-- /.timeline-scroll-wrapper -->
+    <p id="closing-line" class="closing-line">The machine is still being built. This is what it looks like while it's happening.</p>
+  </section>
+
+  <!-- CTA Section -->
+  <section id="cta">
+    <div class="cta-content">
+      <h2>Ready to stop guessing?</h2>
+      <p>The math is accessible, the resources are free, and you don't need a physics degree.</p>
+      <button id="start-learning-btn" class="continue-btn">I want to learn Quantum Computing</button>
+    </div>
+  </section>
+
+  <!-- Section 7 — Common Misconceptions (NEW) -->
+  <section id="misconceptions">
+    <span class="chapter-label">chapter six</span>
+    <h2>Common Misconceptions</h2>
+    <p class="section-intro">True or False? These are the myths that even smart people believe. Tap your answer to reveal the reality.</p>
+
+    <!-- Feature 8.1: Score tracker -->
+    <div id="misconception-score-container" class="misconception-score-container">
+      Score: <span id="misconception-score">0</span> / <span id="misconception-total">5</span>
+    </div>
+
+    <div class="misconceptions-grid">
+      <!-- Flip Card 1 -->
+      <div class="misconception-flip-card" data-correct="false">
+        <div class="flip-front">
+          <span class="flip-myth-label">Myth #1</span>
+          <h3>"It tries every answer at once, in parallel."</h3>
+          <div class="flip-btn-row">
+            <button class="flip-btn-true" aria-label="Answer True">True</button>
+            <button class="flip-btn-false" aria-label="Answer False">False</button>
+          </div>
+        </div>
+        <div class="flip-back">
+          <span class="flip-reality-label">Reality</span>
+          <p>No. It explores many paths simultaneously, but the entire point of a good algorithm is to <em>destroy</em> most of those paths through destructive interference. Without interference engineering, superposition alone gives you nothing but expensive randomness.</p>
+          <div class="flip-result" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Flip Card 2 -->
+      <div class="misconception-flip-card" data-correct="false">
+        <div class="flip-front">
+          <span class="flip-myth-label">Myth #2</span>
+          <h3>"Entanglement allows faster-than-light communication."</h3>
+          <div class="flip-btn-row">
+            <button class="flip-btn-true" aria-label="Answer True">True</button>
+            <button class="flip-btn-false" aria-label="Answer False">False</button>
+          </div>
+        </div>
+        <div class="flip-back">
+          <span class="flip-reality-label">Reality</span>
+          <p>No. The correlation is real, but you cannot control what outcome the first measurement gives — meaning no controllable information is transmitted. This is mathematically proven by the <strong>no-communication theorem</strong>.</p>
+          <div class="flip-result" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Flip Card 3 -->
+      <div class="misconception-flip-card" data-correct="false">
+        <div class="flip-front">
+          <span class="flip-myth-label">Myth #3</span>
+          <h3>"Quantum computers will replace classical computers."</h3>
+          <div class="flip-btn-row">
+            <button class="flip-btn-true" aria-label="Answer True">True</button>
+            <button class="flip-btn-false" aria-label="Answer False">False</button>
+          </div>
+        </div>
+        <div class="flip-back">
+          <span class="flip-reality-label">Reality</span>
+          <p>No. Quantum computers are useful for a specific, narrow class of problems where the interference mechanism gives a real advantage. For everyday computing (word processing, databases, operating systems), classical computers remain strictly better.</p>
+          <div class="flip-result" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Flip Card 4 -->
+      <div class="misconception-flip-card" data-correct="false">
+        <div class="flip-front">
+          <span class="flip-myth-label">Myth #4</span>
+          <h3>"More qubits automatically means a better computer."</h3>
+          <div class="flip-btn-row">
+            <button class="flip-btn-true" aria-label="Answer True">True</button>
+            <button class="flip-btn-false" aria-label="Answer False">False</button>
+          </div>
+        </div>
+        <div class="flip-back">
+          <span class="flip-reality-label">Reality</span>
+          <p>No. A large number of noisy, short-lived qubits can be less useful than a smaller number of high-fidelity, long-coherence ones. Qubit <strong>quality</strong> (coherence time, gate fidelity) matters as much as raw count.</p>
+          <div class="flip-result" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Flip Card 5 -->
+      <div class="misconception-flip-card" data-correct="false">
+        <div class="flip-front">
+          <span class="flip-myth-label">Myth #5</span>
+          <h3>"Quantum computing is basically fancy randomness."</h3>
+          <div class="flip-btn-row">
+            <button class="flip-btn-true" aria-label="Answer True">True</button>
+            <button class="flip-btn-false" aria-label="Answer False">False</button>
+          </div>
+        </div>
+        <div class="flip-back">
+          <span class="flip-reality-label">Reality</span>
+          <p>No. The outcomes of a well-designed quantum algorithm are not random — the design goal is to make the correct answer overwhelmingly likely via interference. Repeated runs converge reliably on the right answer.</p>
+          <div class="flip-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Completion message -->
+    <div id="misconception-completion" class="misconception-completion hidden">
+      <span id="completion-text" class="completion-text"></span>
+    </div>
+  </section>
+
+  <!-- Section 8 — Learning Roadmap -->
+  <section id="roadmap">
+    <span class="chapter-label">chapter seven</span>
+    <h2>The Learning Roadmap</h2>
+    <p class="section-intro">~70% of quantum computing is linear algebra and probability, not physics. This is the math-first, no-hype path from beginner to applied quantum ML.</p>
+    
+    <div class="tracker-container">
+      <div class="tracker-bar">
+        <div class="tracker-fill" id="tracker-fill"></div>
+      </div>
+      <p class="tracker-text">Progress: <span id="progress-pct">0</span>% completed</p>
+    </div>
+
+    <div class="roadmap-phases">
+      <!-- Phase 0 -->
+      <div class="roadmap-phase">
+        <div class="phase-header">
+          <h3>Phase 0: Math Foundations <span style="color: var(--muted-slate); font-size: 0.9rem; font-weight: normal; font-family: var(--font-mono); margin-left: 0.5rem;">(2–4 weeks)</span></h3>
+          <p class="phase-theory">Vectors, matrices, complex numbers, and probability. This is the single most important prerequisite. Without it, you're just memorizing buzzwords.</p>
+        </div>
+        <div class="resource-cards">
+          <div class="resource-card" data-video="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" data-id="p0-1">
+            <span class="status-indicator"></span>
+            <h4>Essence of Linear Algebra</h4>
+            <p>3Blue1Brown (YouTube) • Free</p>
+            <span class="card-action">Watch Series &rarr;</span>
+          </div>
+          <div class="resource-card" data-video="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" data-id="p0-2">
+            <span class="status-indicator"></span>
+            <h4>MIT 18.06 Linear Algebra</h4>
+            <p>Gilbert Strang (MIT OCW) • Free</p>
+            <span class="card-action">View Course &rarr;</span>
+          </div>
+          <div class="resource-card" data-video="https://github.com/singularity-research/linear-algebra-for-qc" data-id="p0-3">
+            <span class="status-indicator"></span>
+            <h4>Linear Algebra for QC</h4>
+            <p>Singularity Research (Jupyter) • Free</p>
+            <span class="card-action">View Notebooks &rarr;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 1 -->
+      <div class="roadmap-phase">
+        <div class="phase-header">
+          <h3>Phase 1: Core Concepts & First SDK <span style="color: var(--muted-slate); font-size: 0.9rem; font-weight: normal; font-family: var(--font-mono); margin-left: 0.5rem;">(Month 1–2)</span></h3>
+          <p class="phase-theory">Superposition, entanglement, measurement, and writing your first circuits in Qiskit (IBM's quantum SDK). You'll learn how to manipulate qubits using Pauli X, Y, and Z gates.</p>
+        </div>
+        <div class="resource-cards">
+          <div class="resource-card" data-video="https://learning.quantum.ibm.com/" data-id="p1-1">
+            <span class="status-indicator"></span>
+            <h4>Basics of Quantum Info</h4>
+            <p>IBM Quantum Learning • Free</p>
+            <span class="card-action">Start Learning &rarr;</span>
+          </div>
+          <div class="resource-card" data-video="https://qiskit.org/learn/" data-id="p1-2">
+            <span class="status-indicator"></span>
+            <h4>Learn QC using Qiskit</h4>
+            <p>Open Interactive Textbook • Free</p>
+            <span class="card-action">Read Text &rarr;</span>
+          </div>
+          <div class="resource-card" data-video="https://www.edx.org/course/quantum-computing-for-everyone" data-id="p1-3">
+            <span class="status-indicator"></span>
+            <h4>QC for Everyone</h4>
+            <p>UChicago via edX • Free to Audit</p>
+            <span class="card-action">View edX &rarr;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="roadmap-phase">
+        <div class="phase-header">
+          <h3>Phase 2: Algorithms <span style="color: var(--muted-slate); font-size: 0.9rem; font-weight: normal; font-family: var(--font-mono); margin-left: 0.5rem;">(Month 2–4)</span></h3>
+          <p class="phase-theory">Deutsch-Jozsa, Grover's, QFT, Shor's algorithm, and quantum teleportation. See how algorithms use interference so wrong answers cancel themselves out.</p>
+        </div>
+        <div class="resource-cards">
+          <div class="resource-card" data-video="https://openlearninglibrary.mit.edu/courses/course-v1:MITx+8.370.1x+3T2018/about" data-id="p2-1">
+            <span class="status-indicator"></span>
+            <h4>Quantum Info Science I-III</h4>
+            <p>MIT (Open Learning Library) • Free</p>
+            <span class="card-action">View Course &rarr;</span>
+          </div>
+          <div class="resource-card" data-video="https://www.udemy.com/course/qc101-introducing-quantum-computing-quantum-physics-for-beginners/" data-id="p2-2">
+            <span class="status-indicator"></span>
+            <h4>QC101: Quantum Computing</h4>
+            <p>Udemy Course • Paid</p>
+            <span class="card-action">View Course &rarr;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="roadmap-phase">
+        <div class="phase-header">
+          <h3>Phase 3: Quantum Machine Learning & Optimization <span style="color: var(--muted-slate); font-size: 0.9rem; font-weight: normal; font-family: var(--font-mono); margin-left: 0.5rem;">(Month 4–6)</span></h3>
+          <p class="phase-theory">The part most relevant to banking/optimization. Learn to formulate business problems as combinatorial optimization problems and run hybrid quantum-classical workflows.</p>
+        </div>
+        <div class="resource-cards">
+          <div class="resource-card" data-video="https://pennylane.ai/qml/" data-id="p3-1">
+            <span class="status-indicator"></span>
+            <h4>PennyLane QML Demos</h4>
+            <p>Xanadu Documentation • Free</p>
+            <span class="card-action">Read Demos &rarr;</span>
+          </div>
+          <div class="resource-card" data-video="https://learning.quantum.ibm.com/path/quantum-optimization" data-id="p3-2">
+            <span class="status-indicator"></span>
+            <h4>Quantum Optimization</h4>
+            <p>IBM Quantum Learning • Free</p>
+            <span class="card-action">Start Path &rarr;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="roadmap-phase">
+        <div class="phase-header">
+          <h3>Phase 4: Advanced / Research Track <span style="color: var(--muted-slate); font-size: 0.9rem; font-weight: normal; font-family: var(--font-mono); margin-left: 0.5rem;">(Month 6–12+)</span></h3>
+          <p class="phase-theory">Academic-grade depth, actual research literature, and advanced graduate-level textbooks to transition into professional research.</p>
+        </div>
+        <div class="resource-cards">
+          <div class="resource-card" data-video="https://youtube.com/c/qiskit" data-id="p4-1">
+            <span class="status-indicator"></span>
+            <h4>Qiskit Global Summer School</h4>
+            <p>IBM Quantum (YouTube) • Free</p>
+            <span class="card-action">View Lectures &rarr;</span>
+          </div>
+          <div class="resource-card" data-video="https://arxiv.org/list/quant-ph/recent" data-id="p4-2">
+            <span class="status-indicator"></span>
+            <h4>arXiv (quant-ph)</h4>
+            <p>Cornell University Research Library • Free</p>
+            <span class="card-action">Browse Papers &rarr;</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 9 — Glossary Collapsible (NEW) -->
+  <section id="glossary">
+    <span class="chapter-label">chapter eight</span>
+    <h2>Glossary of Terms</h2>
+    <p class="section-intro">Quick access definitions for terms used across the site.</p>
+    
+    <button class="glossary-toggle-btn" id="glossary-toggle-btn" aria-expanded="false" aria-controls="glossary-drawer">Show Glossary</button>
+    
+    <div class="glossary-drawer" id="glossary-drawer">
+      <div class="glossary-grid">
+        <div class="glossary-item">
+          <div class="glossary-term">Qubit</div>
+          <p class="glossary-definition">The basic unit of quantum information; a two-level quantum system that can exist in a superposition of $|0\rangle$ and $|1\rangle$.</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Superposition</div>
+          <p class="glossary-definition">A quantum state that is a weighted linear combination of basis states, characterized by both magnitude (weight) and relative phase.</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Entanglement</div>
+          <p class="glossary-definition">A quantum-mechanical link between qubits such that their states cannot be described independently, enabling stronger-than-classical correlations.</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Interference</div>
+          <p class="glossary-definition">The reinforcement (constructive) or cancellation (destructive) of quantum amplitudes based on their relative phase directions.</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Amplitude</div>
+          <p class="glossary-definition">The complex coefficient on a basis state. The squared magnitude of an amplitude yields the probability of collapse to that basis state (Born rule).</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Bloch sphere</div>
+          <p class="glossary-definition">A geometric representation of a single qubit's state space as a point on the surface of a three-dimensional unit sphere.</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Decoherence</div>
+          <p class="glossary-definition">The loss of quantum coherence and state details (superposition/entanglement) due to unwanted thermal or environmental interactions.</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Gate</div>
+          <p class="glossary-definition">A physical, reversible operation applied to one or more qubits, represented mathematically as a unitary matrix (e.g. Hadamard, CNOT).</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Circuit</div>
+          <p class="glossary-definition">A sequence of quantum gates applied to physical qubits, ending in measurement to read out computational results.</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">NISQ</div>
+          <p class="glossary-definition">Noisy Intermediate-Scale Quantum; the current hardware era characterized by a lack of full error correction and high gate error rates.</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Logical qubit</div>
+          <p class="glossary-definition">An error-corrected qubit built by combining many noisy physical qubits using redundancy (e.g. surface codes) to detect and fix noise.</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">QUBO</div>
+          <p class="glossary-definition">Quadratic Unconstrained Binary Optimization; a mathematical formulation for combinatorial optimization problems that maps onto quantum annealers and QAOA.</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">QAOA</div>
+          <p class="glossary-definition">Quantum Approximate Optimization Algorithm; a hybrid variational algorithm where a classical optimizer tunes parameters in a quantum circuit to solve QUBOs.</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">VQE</div>
+          <p class="glossary-definition">Variational Quantum Eigensolver; a hybrid algorithm that maps molecular Hamiltonians onto qubits to solve molecular ground-state energies.</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Quantum annealing</div>
+          <p class="glossary-definition">A hardware framework (like D-Wave) specialized for solving optimization problems by physically relaxing qubits into the lowest energy configuration.</p>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Quantum-inspired algorithm</div>
+          <p class="glossary-definition">A classical algorithm that borrows the mathematical structure of quantum physics (like wave superposition or tunneling) to solve problems (especially optimization) on classical hardware much faster than conventional classical algorithms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Overlay -->
+  <div id="video-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+      <div class="modal-header">
+        <h3 id="modal-title">Resource Title</h3>
+        <p id="modal-desc">Resource description goes here.</p>
+      </div>
+      <div class="modal-body">
+        <p class="modal-theory">This resource offers a structured, math-first look at the concepts. Watching or reading this will help bridge the gap from conceptual analogies to actual quantum mechanical calculations.</p>
+        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="continue-btn">Open Resource in New Tab</a>
+        
+        <div class="modal-footer">
+          <label class="tracker-checkbox">
+            <input type="checkbox" id="modal-mark-done">
+            <span class="checkmark"></span>
+            Mark as Completed
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>A 300-qubit system can represent more possible states than there are atoms in the observable universe!</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
